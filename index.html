@@ -8,14 +8,14 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <header class="page-header container">
+    <div>
+      <p class="eyebrow">Продажи</p>
+      <h1>Отчётность по продажам</h1>
+      <p class="intro">Введите план и факт за месяц. Итоги квартала и года пересчитаются автоматически.</p>
+    </div>
+  </header>
   <main class="container">
-    <header class="page-header">
-      <div>
-        <p class="eyebrow">Продажи</p>
-        <h1>Отчётность по продажам</h1>
-        <p class="intro">Введите план и факт за месяц. Итоги квартала и года пересчитаются автоматически.</p>
-      </div>
-    </header>
 
     <section class="toolbar" aria-label="Выбор периода">
       <label for="year">Год
@@ -115,15 +115,18 @@
       </article>
     </section>
 
+  </main>
+  <footer class="container">
     <section class="backup" aria-labelledby="backup-title">
       <h2 id="backup-title">Резервная копия</h2>
       <p>Сохраните файл, чтобы восстановить данные после очистки браузера.</p>
       <div class="backup-actions">
         <button id="export" type="button">Выгрузить данные</button>
         <button id="import-button" type="button" class="secondary">Загрузить данные</button>
+        <label for="import-file" class="visually-hidden">Файл резервной копии</label>
         <input id="import-file" type="file" accept=".json,application/json" hidden>
       </div>
     </section>
-  </main>
+  </footer>
 </body>
 </html>

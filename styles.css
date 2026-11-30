@@ -11,6 +11,9 @@ body { margin: 0; }
 
 .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
 .page-header { margin-bottom: 26px; }
+.page-header.container { padding-bottom: 0; }
+main.container { padding-top: 0; padding-bottom: 0; }
+footer.container { padding-top: 0; }
 .eyebrow { margin: 0 0 8px; color: #7b1e3a; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .intro { margin: 12px 0 0; color: #526174; line-height: 1.5; }
@@ -18,6 +21,7 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .toolbar, .backup { background: #fff; border: 1px solid #dbe3ed; border-radius: 16px; box-shadow: 0 4px 18px #1723360a; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 16px; padding: 20px; }
 label { display: flex; flex-direction: column; gap: 7px; font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .toolbar label { flex: 1 1 180px; }
 input:not([type="file"]), select, button { min-height: 44px; font: inherit; }
 input:not([type="file"]), select { width: 100%; padding: 10px 12px; border: 1px solid #aab8c9; border-radius: 9px; background: #fff; color: #172336; }
