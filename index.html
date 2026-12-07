@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="leading-[normal]">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Отчётность по продажам</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {}
+  </style>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -11,7 +15,7 @@
   <header class="page-header container">
     <div>
       <p class="eyebrow">Продажи</p>
-      <h1>Отчётность по продажам</h1>
+      <h1 class="font-bold">Отчётность по продажам</h1>
       <p class="intro">Введите план и факт за месяц. Итоги квартала и года пересчитаются автоматически.</p>
     </div>
   </header>
@@ -43,7 +47,7 @@
 
     <section aria-labelledby="internal-title">
       <div class="section-heading">
-        <h2 id="internal-title">Внутренний отдел</h2>
+        <h2 class="font-bold" id="internal-title">Внутренний отдел</h2>
         <span>5 команд</span>
       </div>
       <div id="internal-cards" class="cards"></div>
@@ -51,12 +55,12 @@
 
     <section aria-labelledby="leaders-title">
       <div class="section-heading">
-        <h2 id="leaders-title">Премии руководителей</h2>
+        <h2 class="font-bold" id="leaders-title">Премии руководителей</h2>
         <span id="leaders-period"></span>
       </div>
       <div class="leader-cards">
         <article class="leader-card" data-leader="north">
-          <h3>Руководитель Север</h3>
+          <h3 class="font-bold">Руководитель Север</h3>
           <p class="leader-teams">Астана1, Астана2, Астана3</p>
           <p>База: <strong data-value="base">—</strong></p>
           <p class="leader-premium">Премия 4%: <strong data-value="premium">—</strong></p>
@@ -64,7 +68,7 @@
           <p class="anomaly premium-anomaly" role="alert" hidden></p>
         </article>
         <article class="leader-card" data-leader="south">
-          <h3>Руководитель Юг</h3>
+          <h3 class="font-bold">Руководитель Юг</h3>
           <p class="leader-teams">Шымкент, Алматы</p>
           <p>База: <strong data-value="base">—</strong></p>
           <p class="leader-premium">Премия 4%: <strong data-value="premium">—</strong></p>
@@ -72,7 +76,7 @@
           <p class="anomaly premium-anomaly" role="alert" hidden></p>
         </article>
         <article class="leader-card" data-leader="shymkent">
-          <h3>Руководитель Шымкента</h3>
+          <h3 class="font-bold">Руководитель Шымкента</h3>
           <p class="leader-teams">Шымкент</p>
           <p>База: <strong data-value="base">—</strong></p>
           <p class="leader-premium">Премия 4%: <strong data-value="premium">—</strong></p>
@@ -80,7 +84,7 @@
           <p class="anomaly premium-anomaly" role="alert" hidden></p>
         </article>
         <article class="leader-card" data-leader="senior">
-          <h3>Старший руководитель</h3>
+          <h3 class="font-bold">Старший руководитель</h3>
           <p class="leader-teams">Все пять команд</p>
           <p>База: <strong data-value="base">—</strong></p>
           <p class="leader-premium">Премия 2%: <strong data-value="premium">—</strong></p>
@@ -92,14 +96,14 @@
 
     <section aria-labelledby="external-title">
       <div class="section-heading">
-        <h2 id="external-title">Внешний отдел продаж</h2>
+        <h2 class="font-bold" id="external-title">Внешний отдел продаж</h2>
       </div>
       <div id="external-cards" class="cards"></div>
     </section>
 
     <section aria-labelledby="external-premium-title">
       <div class="section-heading">
-        <h2 id="external-premium-title">Премия внешнего отдела</h2>
+        <h2 class="font-bold" id="external-premium-title">Премия внешнего отдела</h2>
         <span id="external-premium-period"></span>
       </div>
       <article id="external-premium-card" class="external-premium-card">
@@ -110,7 +114,7 @@
           <div><dt>Итоговая сумма</dt><dd data-value="base">—</dd></div>
           <div class="calculation-premium"><dt>Премия 10%</dt><dd data-value="premium">—</dd></div>
         </dl>
-        <p class="incomplete external-incomplete" hidden></p>
+        <p class="incomplete external-incomplete mb-[1em]" hidden></p>
         <p class="anomaly premium-anomaly" role="alert" hidden></p>
       </article>
     </section>
@@ -118,8 +122,8 @@
   </main>
   <footer class="container">
     <section class="backup" aria-labelledby="backup-title">
-      <h2 id="backup-title">Резервная копия</h2>
-      <p>Сохраните файл, чтобы восстановить данные после очистки браузера.</p>
+      <h2 class="font-bold" id="backup-title">Резервная копия</h2>
+      <p class="my-[1em]">Сохраните файл, чтобы восстановить данные после очистки браузера.</p>
       <div class="backup-actions">
         <button id="export" type="button">Выгрузить данные</button>
         <button id="import-button" type="button" class="secondary">Загрузить данные</button>

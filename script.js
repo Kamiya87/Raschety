@@ -281,7 +281,7 @@ function renderSummary(card, unitId) {
 
 function periodMarkup(kind, external) {
   return `<div class="period" data-period="${kind}">
-    <h4></h4>
+    <h4 class="font-bold"></h4>
     <p>План: <strong data-value="plan">—</strong></p>
     <p>Факт: <strong data-value="actual">—</strong></p>
     ${external && kind === "quarter" ? '<p>Расход: <strong data-value="expense">—</strong></p><p class="incomplete expense-incomplete">Не все расходы заполнены</p>' : ""}
@@ -295,7 +295,7 @@ function createCard(unit) {
   const card = document.createElement("article");
   card.className = unit.group === "internal" ? "card team-card" : "card";
   card.dataset.unit = unit.id;
-  card.innerHTML = `<h3>${unit.name}</h3>
+  card.innerHTML = `<h3 class="font-bold">${unit.name}</h3>
     <div class="card-layout">
       <div class="entry-fields">
         <label for="${unit.id}-plan">План за месяц
