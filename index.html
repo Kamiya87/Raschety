@@ -1,25 +1,53 @@
 <!doctype html>
-<html lang="ru" class="leading-[normal]">
+<html lang="ru" class="leading-[normal] [color-scheme:light]">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Отчётность по продажам</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme {}
+    @theme {
+      --color-primary: #7c203a;
+      --color-on-primary: #ffffff;
+      --color-primary-container: #f9edf1;
+      --color-on-primary-container: #65182f;
+      --color-surface: #ffffff;
+      --color-on-surface: #172336;
+      --color-surface-container: #f1f1f3;
+      --color-on-surface-variant: #526174;
+      --color-outline: #68788b;
+      --color-error: #b42318;
+      --color-on-error: #ffffff;
+      --color-warning: #713409;
+      --color-warning-container: #fff3e8;
+      --font-sans: Arial, Helvetica, sans-serif;
+      --text-display: clamp(28px, 4vw, 40px);
+      --text-headline: 32px;
+      --text-title: 22px;
+      --text-body: 16px;
+      --text-label: 14px;
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 28px;
+      --shadow-level-1: 0 1px 3px #1723361a;
+      --shadow-level-2: 0 4px 18px #1723360a;
+      --shadow-level-3: 0 8px 24px #1723361f;
+    }
   </style>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="page-header container">
+<body class="m-0 bg-surface-container font-sans text-on-surface">
+  <header class="mx-auto mb-[26px] max-w-[1100px] px-5 pt-7 pb-0 max-[600px]:px-[14px] max-[600px]:pt-5">
     <div>
-      <p class="eyebrow">Продажи</p>
-      <h1 class="font-bold">Отчётность по продажам</h1>
-      <p class="intro">Введите план и факт за месяц. Итоги квартала и года пересчитаются автоматически.</p>
+      <p class="mb-2 text-label font-bold tracking-[.08em] text-primary uppercase">Продажи</p>
+      <h1 class="m-0 text-display leading-[1.15] font-bold">Отчётность по продажам</h1>
+      <p class="mt-3 mb-0 leading-[1.5] text-on-surface-variant">Введите план и факт за месяц. Итоги квартала и года пересчитаются автоматически.</p>
     </div>
   </header>
-  <main class="container">
+  <main class="mx-auto max-w-[1100px] px-5 pt-0 pb-0 max-[600px]:px-[14px]">
 
     <section class="toolbar" aria-label="Выбор периода">
       <label for="year">Год
@@ -120,7 +148,7 @@
     </section>
 
   </main>
-  <footer class="container">
+  <footer class="mx-auto max-w-[1100px] px-5 pt-0 pb-16 max-[600px]:px-[14px] max-[600px]:pb-12">
     <section class="backup" aria-labelledby="backup-title">
       <h2 class="font-bold" id="backup-title">Резервная копия</h2>
       <p class="my-[1em]">Сохраните файл, чтобы восстановить данные после очистки браузера.</p>
