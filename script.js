@@ -280,23 +280,32 @@ function renderSummary(card, unitId) {
 }
 
 function periodMarkup(kind, external) {
-  return `<div class="period" data-period="${kind}">
-    <h4 class="font-bold"></h4>
-    <p>План: <strong data-value="plan">—</strong></p>
-    <p>Факт: <strong data-value="actual">—</strong></p>
-    ${external && kind === "quarter" ? '<p>Расход: <strong data-value="expense">—</strong></p><p class="incomplete expense-incomplete">Не все расходы заполнены</p>' : ""}
-    ${!external && kind === "quarter" ? '<p class="premium">Премия: <strong data-value="premium">—</strong></p>' : ""}
-    <p class="percent">Выполнение: <span data-value="percent">—</span></p>
-    <p class="incomplete period-incomplete"></p>
+  const periodClasses = external
+    ? "p-[14px] max-[600px]:p-3"
+    : "p-[10px] max-[600px]:px-[10px] max-[600px]:py-[9px]";
+  const paragraphClasses = external ? "mt-[6px] mb-[6px]" : "mt-1 mb-1";
+  const percentClasses = external ? "mt-[11px] mb-[6px]" : "mt-[7px] mb-1";
+  const incompleteClasses = external ? "mt-[9px] mb-[6px]" : "mt-[9px] mb-1";
+  return `<div class="period rounded-md bg-surface-container ${periodClasses}" data-period="${kind}">
+    <h4 class="m-0 ${external ? "mb-[11px]" : "mb-[6px]"} text-label-large font-bold text-period-heading"></h4>
+    <p class="${paragraphClasses} [overflow-wrap:anywhere] text-label">План: <strong class="text-body" data-value="plan">—</strong></p>
+    <p class="${paragraphClasses} [overflow-wrap:anywhere] text-label">Факт: <strong class="text-body" data-value="actual">—</strong></p>
+    ${external && kind === "quarter" ? `<p class="${paragraphClasses} [overflow-wrap:anywhere] text-label">Расход: <strong class="text-body" data-value="expense">—</strong></p><p class="incomplete expense-incomplete ${incompleteClasses} [overflow-wrap:anywhere] text-label font-bold text-warning-muted">Не все расходы заполнены</p>` : ""}
+    ${!external && kind === "quarter" ? '<p class="premium mt-[7px] mb-1 [overflow-wrap:anywhere] text-label font-bold text-primary">Премия: <strong class="text-body" data-value="premium">—</strong></p>' : ""}
+    <p class="percent ${percentClasses} [overflow-wrap:anywhere] text-label font-bold text-primary">Выполнение: <span data-value="percent">—</span></p>
+    <p class="incomplete period-incomplete ${incompleteClasses} [overflow-wrap:anywhere] text-label font-bold text-warning-muted"></p>
   </div>`;
 }
 
 function createCard(unit) {
   const card = document.createElement("article");
-  card.className = unit.group === "internal" ? "card team-card" : "card";
+  const internal = unit.group === "internal";
+  card.className = internal
+    ? "card team-card rounded-lg border border-outline-variant bg-surface p-[14px] shadow-level-2 max-[600px]:p-3"
+    : "card rounded-lg border border-outline-variant bg-surface p-5 shadow-level-2 max-[600px]:p-4";
   card.dataset.unit = unit.id;
-  card.innerHTML = `<h3 class="font-bold">${unit.name}</h3>
-    <div class="card-layout">
+  card.innerHTML = `<h3 class="m-0 ${internal ? "mb-[10px]" : "mb-[18px]"} text-title-medium font-bold">${unit.name}</h3>
+    <div class="card-layout grid grid-cols-[minmax(230px,.85fr)_minmax(0,1.6fr)] ${internal ? "gap-[14px]" : "gap-6"} max-[800px]:grid-cols-1">
       <div class="entry-fields">
         <label for="${unit.id}-plan">План за месяц
           <span class="money-input"><input id="${unit.id}-plan" data-field="plan" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="${unit.id}-plan-error"><span>₸</span></span>
@@ -311,10 +320,10 @@ function createCard(unit) {
           <span class="field-error" id="${unit.id}-expense-error"></span>
         </label>` : ""}
       </div>
-      <div class="periods">${["month", "quarter", "year"].map((kind) => periodMarkup(kind, unit.group === "external")).join("")}</div>
+      <div class="periods grid grid-cols-3 ${internal ? "gap-[7px]" : "gap-[10px]"} max-[600px]:grid-cols-1">${["month", "quarter", "year"].map((kind) => periodMarkup(kind, unit.group === "external")).join("")}</div>
     </div>
-    <p class="anomaly" role="alert" hidden></p>
-    ${unit.group === "internal" ? '<p class="anomaly premium-anomaly" role="alert" hidden></p>' : ""}`;
+    <p class="anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>
+    ${internal ? '<p class="anomaly premium-anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>' : ""}`;
   card.querySelectorAll("input[data-field]").forEach((input) => {
     input.addEventListener("input", () => updateAmount(unit.id, input));
     input.addEventListener("blur", () => {

@@ -20,10 +20,18 @@
       --color-on-error: #ffffff;
       --color-warning: #713409;
       --color-warning-container: #fff3e8;
+      --color-warning-outline: #d76b16;
+      --color-warning-muted: #77520d;
+      --color-outline-variant: #dbe3ed;
+      --color-outline-soft: #e0e0e4;
+      --color-period-heading: #3a5069;
       --font-sans: Arial, Helvetica, sans-serif;
       --text-display: clamp(28px, 4vw, 40px);
       --text-headline: 32px;
       --text-title: 22px;
+      --text-title-medium: 20px;
+      --text-title-small: 18px;
+      --text-label-large: 15px;
       --text-body: 16px;
       --text-label: 14px;
       --radius-xs: 4px;
@@ -74,85 +82,85 @@
     <p id="status" class="status" role="status" aria-live="polite"></p>
 
     <section aria-labelledby="internal-title">
-      <div class="section-heading">
-        <h2 class="font-bold" id="internal-title">Внутренний отдел</h2>
-        <span>5 команд</span>
+      <div class="section-heading mt-[26px] mb-[14px] flex items-baseline gap-3">
+        <h2 class="m-0 text-title font-bold" id="internal-title">Внутренний отдел</h2>
+        <span class="text-outline">5 команд</span>
       </div>
-      <div id="internal-cards" class="cards"></div>
+      <div id="internal-cards" class="cards grid gap-4"></div>
     </section>
 
     <section aria-labelledby="leaders-title">
-      <div class="section-heading">
-        <h2 class="font-bold" id="leaders-title">Премии руководителей</h2>
-        <span id="leaders-period"></span>
+      <div class="section-heading mt-[26px] mb-[14px] flex items-baseline gap-3">
+        <h2 class="m-0 text-title font-bold" id="leaders-title">Премии руководителей</h2>
+        <span id="leaders-period" class="text-outline"></span>
       </div>
-      <div class="leader-cards">
-        <article class="leader-card" data-leader="north">
-          <h3 class="font-bold">Руководитель Север</h3>
-          <p class="leader-teams">Астана1, Астана2, Астана3</p>
-          <p>База: <strong data-value="base">—</strong></p>
-          <p class="leader-premium">Премия 4%: <strong data-value="premium">—</strong></p>
-          <p class="incomplete leader-incomplete" hidden>Не все месяцы заполнены</p>
-          <p class="anomaly premium-anomaly" role="alert" hidden></p>
+      <div class="leader-cards grid grid-cols-2 gap-3 max-[800px]:grid-cols-1">
+        <article class="leader-card min-w-0 rounded-lg border border-outline-variant bg-surface p-4 shadow-level-2" data-leader="north">
+          <h3 class="m-0 mb-2 text-title-small font-bold">Руководитель Север</h3>
+          <p class="my-[7px] [overflow-wrap:anywhere] text-label text-on-surface-variant">Астана1, Астана2, Астана3</p>
+          <p class="my-[7px] [overflow-wrap:anywhere]">База: <strong data-value="base">—</strong></p>
+          <p class="my-[7px] [overflow-wrap:anywhere] font-bold text-primary">Премия 4%: <strong data-value="premium">—</strong></p>
+          <p class="incomplete leader-incomplete mt-[9px] mb-[7px] [overflow-wrap:anywhere] text-label font-bold text-warning-muted" hidden>Не все месяцы заполнены</p>
+          <p class="anomaly premium-anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>
         </article>
-        <article class="leader-card" data-leader="south">
-          <h3 class="font-bold">Руководитель Юг</h3>
-          <p class="leader-teams">Шымкент, Алматы</p>
-          <p>База: <strong data-value="base">—</strong></p>
-          <p class="leader-premium">Премия 4%: <strong data-value="premium">—</strong></p>
-          <p class="incomplete leader-incomplete" hidden>Не все месяцы заполнены</p>
-          <p class="anomaly premium-anomaly" role="alert" hidden></p>
+        <article class="leader-card min-w-0 rounded-lg border border-outline-variant bg-surface p-4 shadow-level-2" data-leader="south">
+          <h3 class="m-0 mb-2 text-title-small font-bold">Руководитель Юг</h3>
+          <p class="my-[7px] [overflow-wrap:anywhere] text-label text-on-surface-variant">Шымкент, Алматы</p>
+          <p class="my-[7px] [overflow-wrap:anywhere]">База: <strong data-value="base">—</strong></p>
+          <p class="my-[7px] [overflow-wrap:anywhere] font-bold text-primary">Премия 4%: <strong data-value="premium">—</strong></p>
+          <p class="incomplete leader-incomplete mt-[9px] mb-[7px] [overflow-wrap:anywhere] text-label font-bold text-warning-muted" hidden>Не все месяцы заполнены</p>
+          <p class="anomaly premium-anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>
         </article>
-        <article class="leader-card" data-leader="shymkent">
-          <h3 class="font-bold">Руководитель Шымкента</h3>
-          <p class="leader-teams">Шымкент</p>
-          <p>База: <strong data-value="base">—</strong></p>
-          <p class="leader-premium">Премия 4%: <strong data-value="premium">—</strong></p>
-          <p class="incomplete leader-incomplete" hidden>Не все месяцы заполнены</p>
-          <p class="anomaly premium-anomaly" role="alert" hidden></p>
+        <article class="leader-card min-w-0 rounded-lg border border-outline-variant bg-surface p-4 shadow-level-2" data-leader="shymkent">
+          <h3 class="m-0 mb-2 text-title-small font-bold">Руководитель Шымкента</h3>
+          <p class="my-[7px] [overflow-wrap:anywhere] text-label text-on-surface-variant">Шымкент</p>
+          <p class="my-[7px] [overflow-wrap:anywhere]">База: <strong data-value="base">—</strong></p>
+          <p class="my-[7px] [overflow-wrap:anywhere] font-bold text-primary">Премия 4%: <strong data-value="premium">—</strong></p>
+          <p class="incomplete leader-incomplete mt-[9px] mb-[7px] [overflow-wrap:anywhere] text-label font-bold text-warning-muted" hidden>Не все месяцы заполнены</p>
+          <p class="anomaly premium-anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>
         </article>
-        <article class="leader-card" data-leader="senior">
-          <h3 class="font-bold">Старший руководитель</h3>
-          <p class="leader-teams">Все пять команд</p>
-          <p>База: <strong data-value="base">—</strong></p>
-          <p class="leader-premium">Премия 2%: <strong data-value="premium">—</strong></p>
-          <p class="incomplete leader-incomplete" hidden>Не все месяцы заполнены</p>
-          <p class="anomaly premium-anomaly" role="alert" hidden></p>
+        <article class="leader-card min-w-0 rounded-lg border border-outline-variant bg-surface p-4 shadow-level-2" data-leader="senior">
+          <h3 class="m-0 mb-2 text-title-small font-bold">Старший руководитель</h3>
+          <p class="my-[7px] [overflow-wrap:anywhere] text-label text-on-surface-variant">Все пять команд</p>
+          <p class="my-[7px] [overflow-wrap:anywhere]">База: <strong data-value="base">—</strong></p>
+          <p class="my-[7px] [overflow-wrap:anywhere] font-bold text-primary">Премия 2%: <strong data-value="premium">—</strong></p>
+          <p class="incomplete leader-incomplete mt-[9px] mb-[7px] [overflow-wrap:anywhere] text-label font-bold text-warning-muted" hidden>Не все месяцы заполнены</p>
+          <p class="anomaly premium-anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>
         </article>
       </div>
     </section>
 
     <section aria-labelledby="external-title">
-      <div class="section-heading">
-        <h2 class="font-bold" id="external-title">Внешний отдел продаж</h2>
+      <div class="section-heading mt-[26px] mb-[14px] flex items-baseline gap-3">
+        <h2 class="m-0 text-title font-bold" id="external-title">Внешний отдел продаж</h2>
       </div>
-      <div id="external-cards" class="cards"></div>
+      <div id="external-cards" class="cards grid gap-4"></div>
     </section>
 
     <section aria-labelledby="external-premium-title">
-      <div class="section-heading">
-        <h2 class="font-bold" id="external-premium-title">Премия внешнего отдела</h2>
-        <span id="external-premium-period"></span>
+      <div class="section-heading mt-[26px] mb-[14px] flex items-baseline gap-3">
+        <h2 class="m-0 text-title font-bold" id="external-premium-title">Премия внешнего отдела</h2>
+        <span id="external-premium-period" class="text-outline"></span>
       </div>
-      <article id="external-premium-card" class="external-premium-card">
-        <dl class="calculation">
-          <div><dt>Доход</dt><dd data-value="income">—</dd></div>
-          <div><dt>НДС 16%</dt><dd data-value="vat">—</dd></div>
-          <div><dt>Расход</dt><dd data-value="expense">—</dd></div>
-          <div><dt>Итоговая сумма</dt><dd data-value="base">—</dd></div>
-          <div class="calculation-premium"><dt>Премия 10%</dt><dd data-value="premium">—</dd></div>
+      <article id="external-premium-card" class="external-premium-card rounded-lg border border-outline-variant bg-surface p-5 shadow-level-2 max-[600px]:p-4">
+        <dl class="calculation m-0">
+          <div class="grid grid-cols-2 gap-3 border-b border-outline-soft py-[9px]"><dt class="text-on-surface-variant">Доход</dt><dd class="m-0 min-w-0 [overflow-wrap:anywhere] text-right font-bold" data-value="income">—</dd></div>
+          <div class="grid grid-cols-2 gap-3 border-b border-outline-soft py-[9px]"><dt class="text-on-surface-variant">НДС 16%</dt><dd class="m-0 min-w-0 [overflow-wrap:anywhere] text-right font-bold" data-value="vat">—</dd></div>
+          <div class="grid grid-cols-2 gap-3 border-b border-outline-soft py-[9px]"><dt class="text-on-surface-variant">Расход</dt><dd class="m-0 min-w-0 [overflow-wrap:anywhere] text-right font-bold" data-value="expense">—</dd></div>
+          <div class="grid grid-cols-2 gap-3 border-b border-outline-soft py-[9px]"><dt class="text-on-surface-variant">Итоговая сумма</dt><dd class="m-0 min-w-0 [overflow-wrap:anywhere] text-right font-bold" data-value="base">—</dd></div>
+          <div class="calculation-premium grid grid-cols-2 gap-3 py-[9px] text-title-small text-primary"><dt>Премия 10%</dt><dd class="m-0 min-w-0 [overflow-wrap:anywhere] text-right font-bold" data-value="premium">—</dd></div>
         </dl>
-        <p class="incomplete external-incomplete mb-[1em]" hidden></p>
-        <p class="anomaly premium-anomaly" role="alert" hidden></p>
+        <p class="incomplete external-incomplete mt-[9px] mb-[1em] font-bold text-warning-muted" hidden></p>
+        <p class="anomaly premium-anomaly mt-4 mb-0 rounded-md border-2 border-warning-outline bg-warning-container px-[14px] py-3 font-bold leading-[1.4] text-warning" role="alert" hidden></p>
       </article>
     </section>
 
   </main>
   <footer class="mx-auto max-w-[1100px] px-5 pt-0 pb-16 max-[600px]:px-[14px] max-[600px]:pb-12">
-    <section class="backup" aria-labelledby="backup-title">
-      <h2 class="font-bold" id="backup-title">Резервная копия</h2>
-      <p class="my-[1em]">Сохраните файл, чтобы восстановить данные после очистки браузера.</p>
-      <div class="backup-actions">
+    <section class="backup mt-7 rounded-lg border border-outline-variant bg-surface p-5 shadow-level-2 max-[600px]:p-4" aria-labelledby="backup-title">
+      <h2 class="m-0 text-title font-bold" id="backup-title">Резервная копия</h2>
+      <p class="my-[1em] leading-[1.5] text-on-surface-variant">Сохраните файл, чтобы восстановить данные после очистки браузера.</p>
+      <div class="backup-actions flex flex-wrap gap-[10px]">
         <button id="export" type="button">Выгрузить данные</button>
         <button id="import-button" type="button" class="secondary">Загрузить данные</button>
         <label for="import-file" class="visually-hidden">Файл резервной копии</label>
